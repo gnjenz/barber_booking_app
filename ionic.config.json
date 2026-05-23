@@ -1,0 +1,7 @@
+{
+  "name": "prvi-ionic-projekat",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
