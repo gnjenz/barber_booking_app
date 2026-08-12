@@ -1,0 +1,40 @@
+<ion-content class="ion-padding">
+  <div class="login-container">
+    <div class="logo">
+<img src="/assets/logo.png" alt="Barber slika" class="my-image" style="opacity: 0.2; height: 100%; width: 100%; padding-top:0;">
+
+
+
+</div>
+
+    <p class="greska" *ngIf="errorMessage" > {{ errorMessage }}</p>
+    <ion-item class="custom-input">
+      <ion-label position="floating">Ime</ion-label>
+      <ion-input [(ngModel)]="name" type="text"></ion-input>
+    </ion-item>
+
+    <ion-item class="custom-input">
+      <ion-label position="floating">Prezime</ion-label>
+      <ion-input [(ngModel)]="lastname" type="text"></ion-input>
+    </ion-item>
+
+    <ion-item class="custom-input">
+      <ion-label position="floating">Telefon</ion-label>
+      <ion-input [(ngModel)]="number" type="tel"></ion-input>
+    </ion-item>
+
+    <ion-item class="custom-input">
+      <ion-label position="floating">Email</ion-label>
+      <ion-input [(ngModel)]="regEmail" type="email"></ion-input>
+    </ion-item>
+
+    <ion-item class="custom-input">
+      <ion-label position="floating">Password</ion-label>
+      <ion-input [(ngModel)]="regPassword" type="password"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" class="login-btn" (click)="onRegister()">Register</ion-button>
+    <ion-button fill="clear" routerLink="/login" class="login-link" (click)="gotoLogin()">Imaš nalog? Prijavi se</ion-button>
+    
+  </div>
+</ion-content>

@@ -1,0 +1,114 @@
+
+
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      Barber Studio Mića
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content class="ion-padding">
+
+  <div class="home-container">
+
+    <div class="welcome">
+      <h1>Dobrodošao </h1>
+      <p>Spreman za novi izgled?</p>
+    </div>
+
+
+    <ion-card class="hero-card">
+
+      <img src="assets/logo.png">
+
+      <ion-card-content>
+        <h2>Rezerviši svoj termin</h2>
+
+        <p>
+          Izaberi uslugu, datum i vreme koje ti odgovara.
+        </p>
+
+        <ion-button 
+          expand="block"
+          routerLink="/home">
+
+          <ion-icon name="calendar-outline" slot="start"></ion-icon>
+          Zakaži termin
+
+        </ion-button>
+
+      </ion-card-content>
+
+    </ion-card>
+
+
+    <div class="cards">
+
+
+      <ion-card class="small-card">
+
+        <ion-icon name="cut-outline"></ion-icon>
+
+        <h3>Usluge</h3>
+
+        <p>
+          Šišanje<br>
+          Brada<br>
+          Kombinacije
+        </p>
+
+      </ion-card>
+
+
+      <ion-card class="small-card">
+
+        <ion-icon name="time-outline"></ion-icon>
+
+        <h3>Radno vreme</h3>
+
+        <p>
+          10:00 - 19:00
+        </p>
+
+      </ion-card>
+
+
+    </div>
+
+
+    
+
+  </div>
+
+</ion-content>
+
+
+<ion-tab-bar slot="bottom">
+ 
+
+  <ion-tab-button [routerLink]="['/home-page']">
+    <ion-icon name="home"></ion-icon>
+    Home
+  </ion-tab-button>
+
+
+  <ion-tab-button [routerLink]="['/home']">
+    <ion-icon name="calendar"></ion-icon>
+    Zakaži termin
+  </ion-tab-button>
+
+
+  <ion-tab-button [routerLink]="['/moji-termini']">
+    <ion-icon name="watch"></ion-icon>
+    Moji termini
+  </ion-tab-button>
+
+
+  <ion-tab-button [routerLink]="['/podesavanja']">
+    <ion-icon name="settings"></ion-icon>
+    Podešavanja
+  </ion-tab-button>
+
+</ion-tab-bar>

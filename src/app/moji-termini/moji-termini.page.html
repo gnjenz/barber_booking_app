@@ -1,0 +1,96 @@
+
+
+<ion-header>
+  <ion-toolbar background="#444444">
+    <ion-title background="#444444" >
+      Moji termini
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content class="ion-padding">
+
+  <ion-card class="termin-card" *ngFor="let termin of termini">
+
+    <ion-card-header>
+
+      <ion-card-title>
+        <ion-icon name="cut-outline"></ion-icon>
+        {{ termin.usluga }}
+      </ion-card-title>
+
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <div class="info">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <span>{{ termin.datum }}</span>
+      </div>
+
+      <div class="info">
+        <ion-icon name="time-outline"></ion-icon>
+        <span>{{ termin.vreme }}</span>
+      </div>
+
+      <div class="status">
+        <ion-badge color="success">
+          {{ termin.status }}
+        </ion-badge>
+      </div>
+
+  <div class="dugmad">
+  <ion-button
+    class="otkazi-button"
+    color="danger"
+    size="small"
+    (click)="otkaziTermin(termin.id)">
+    Otkaži termin
+  </ion-button>
+</div>
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <div class="prazno" *ngIf="termini.length === 0">
+
+    <ion-icon name="calendar-clear-outline"></ion-icon>
+
+    <h3>Nema zakazanih termina</h3>
+
+    
+
+  </div>
+
+</ion-content>
+
+
+<ion-tab-bar slot="bottom">
+ 
+
+  <ion-tab-button routerLink="/home-page">
+    <ion-icon name="home"></ion-icon>
+    Home
+  </ion-tab-button>
+
+
+  <ion-tab-button routerLink="/home">
+    <ion-icon name="calendar"></ion-icon>
+    Zakaži termin
+  </ion-tab-button>
+
+
+  <ion-tab-button routerLink="/moji-termini">
+    <ion-icon name="watch"></ion-icon>
+    Moji termini
+  </ion-tab-button>
+
+
+  <ion-tab-button routerLink="/podesavanja">
+    <ion-icon name="settings"></ion-icon>
+    Podešavanja
+  </ion-tab-button>
+
+</ion-tab-bar>

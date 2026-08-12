@@ -1,0 +1,44 @@
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+
+  .title {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 30px;
+    color: white;
+  }
+
+  .custom-input {
+    margin-bottom: 15px;
+    //--background: #909090; // Svetlo siva pozadina inputa
+    border-radius: 10px;
+  }
+
+  .login-btn {
+    margin-top: 20px;
+    height: 50px;
+    font-size: 1.1rem;
+    --border-radius: 8px;
+    
+  }
+
+  .register-link {
+    margin-top: 3px;
+    margin-right: 0px;
+    z-index: 999;
+
+    
+  }
+  .logo{
+    margin-bottom: 60px;
+    
+  }
+  .greska {
+    margin-top: 10px;
+    color: red;
+    text-align: center;
+  }
+}

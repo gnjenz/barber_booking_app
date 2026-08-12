@@ -25,3 +25,36 @@
 #container a {
   text-decoration: none;
 }
+
+.logo {
+  
+  display: flex;            
+  justify-content: center;  
+  padding-top: 50px;        
+  width: 100%;
+
+
+  
+}
+
+
+.zauzeto-dugme {
+  --background: #e0e0e0 !important;
+  --color: #888888 !important;
+  --border-color: #cccccc !important;
+  opacity: 0.7;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.zauzeto-container{
+
+max-width: 500px; 
+margin: 0 auto; 
+padding-top: 20px;
+ padding-bottom: 80px;
+}
+
+.custom-alert .alert-message {
+  white-space: pre-line;
+}

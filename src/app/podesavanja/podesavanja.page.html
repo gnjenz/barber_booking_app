@@ -1,0 +1,89 @@
+
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      Podešavanja
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="settings-container">
+
+    <ion-card class="settings-card">
+
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="person-circle-outline"></ion-icon>
+          Profil
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <div class="setting-item">
+  <ion-icon name="person-outline"></ion-icon>
+
+  <div>
+    <span>{{ ime }} {{ prezime }}</span>
+  </div>
+</div>
+
+<div class="setting-item">
+  <ion-icon name="mail-outline"></ion-icon>
+
+  <div>
+    <span>{{ email }}</span>
+  </div>
+</div>
+
+      </ion-card-content>
+
+    </ion-card>
+
+
+    
+
+    <ion-button 
+      class="logout-button"
+      expand="block"
+      color="danger"
+      (click) ="odjava()">
+      
+      <ion-icon name="log-out-outline" slot="start" ></ion-icon>
+      Odjavi se
+
+    </ion-button>
+
+
+  </div>
+
+</ion-content>
+
+
+<ion-tab-bar slot="bottom">
+ 
+
+  <ion-tab-button [routerLink]="['/home-page']">
+    <ion-icon name="home"></ion-icon>
+    Home
+  </ion-tab-button>
+
+
+  <ion-tab-button [routerLink]="['/home']">
+    <ion-icon name="calendar"></ion-icon>
+    Zakaži termin
+  </ion-tab-button>
+
+
+  <ion-tab-button [routerLink]="['/moji-termini']">
+    <ion-icon name="watch"></ion-icon>
+    Moji termini
+  </ion-tab-button>
+
+
+  <ion-tab-button [routerLink]="['/podesavanja']">
+    <ion-icon name="settings"></ion-icon>
+    Podešavanja
+  </ion-tab-button>
