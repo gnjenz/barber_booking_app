@@ -1,0 +1,196 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+  <ion-back-button
+    *ngIf="izmenaId"
+    defaultHref="/moji-termini"
+    text="">
+  </ion-back-button>
+</ion-buttons>
+
+    <ion-title>
+     {{ izmenaId ? 'Izmeni termin' : 'Zakaži termin' }}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div
+    class="zakazivanje-container"
+    style="max-width: 500px; margin: 0 auto; padding-top: 20px;"
+  >
+
+    <ion-item
+      style="margin-bottom: 20px; border-radius: 8px;"
+    >
+
+      <ion-select
+        [(ngModel)]="selectedHaircut"
+        (ionChange)="onServiceChange()"
+        label="Izaberi šišanje"
+        label-placement="stacked"
+        placeholder="Odaberi šišanje"
+      >
+
+        <ion-select-option value="">
+          Bez šišanja
+        </ion-select-option>
+
+        <ion-select-option value="Mid Fade">
+          Mid Fade - 1200 RSD
+        </ion-select-option>
+
+        <ion-select-option value="Low Fade">
+          Low Fade - 1200 RSD
+        </ion-select-option>
+
+        <ion-select-option value="Klasično šišanje">
+          Klasično šišanje - 1200 RSD
+        </ion-select-option>
+
+      </ion-select>
+
+    </ion-item>
+
+
+    <ion-item
+      style="margin-bottom: 20px; border-radius: 8px;"
+    >
+
+      <ion-select
+        [(ngModel)]="selectedBeard"
+        (ionChange)="onServiceChange()"
+        label="Izaberi bradu"
+        label-placement="stacked"
+        placeholder="Odaberi bradu"
+      >
+
+        <ion-select-option value="bez-brade">
+          Bez brade
+        </ion-select-option>
+
+        <ion-select-option value="Sređivanje brade">
+          Sređivanje brade - 800 RSD
+        </ion-select-option>
+
+        <ion-select-option value="Brijanje">
+          Brijanje - 600 RSD
+        </ion-select-option>
+
+      </ion-select>
+
+    </ion-item>
+
+
+    <div style="margin-bottom: 20px;">
+
+      <ion-label
+        style="
+          font-size: 14px;
+          color: #665;
+          font-weight: bold;
+          margin-bottom: 5px;
+          display: block;
+        "
+      >
+        Izaberi datum:
+      </ion-label>
+
+      <ion-datetime
+        presentation="date"
+        [(ngModel)]="selectedDate"
+        (ionChange)="onDateChange()"
+        [min]="today"
+        style="
+          max-width: 100%;
+          border: 1px solid #ddd;
+          border-radius: 12px;
+        "
+      >
+      </ion-datetime>
+
+    </div>
+
+
+    <div style="margin-bottom: 30px;">
+
+      <ion-label
+        style="
+          font-size: 14px;
+          color: #665;
+          font-weight: bold;
+          margin-bottom: 10px;
+          display: block;
+        "
+      >
+        Slobodni termini:
+      </ion-label>
+
+      <div
+        style="
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+        "
+      >
+
+        <ion-button
+          *ngFor="let time of sveDostupno"
+          [fill]="selectedTime === time ? 'solid' : 'outline'"
+          color="tertiary"
+          [disabled]="zauzetiTermini.includes(time)"
+          (click)="selectedTime = time"
+        >
+
+          {{ time }}
+
+          <span *ngIf="zauzetiTermini.includes(time)">
+            (Zauzeto)
+          </span>
+
+        </ion-button>
+
+      </div>
+
+    </div>
+
+
+   <ion-button
+  expand="block"
+  color="tertiary"
+  (click)="zakaziTermin()">
+
+  {{ izmenaId ? 'Sačuvaj izmene' : 'Potvrdi rezervaciju' }}
+
+</ion-button>
+
+  </div>
+
+</ion-content>
+
+
+<ion-tab-bar slot="bottom">
+
+  <ion-tab-button [routerLink]="['/home-page']">
+    <ion-icon name="home"></ion-icon>
+    Home
+  </ion-tab-button>
+
+  <ion-tab-button [routerLink]="['/zakazi-termin']">
+    <ion-icon name="calendar"></ion-icon>
+    Zakaži termin
+  </ion-tab-button>
+
+  <ion-tab-button [routerLink]="['/moji-termini']">
+    <ion-icon name="watch"></ion-icon>
+    Moji termini
+  </ion-tab-button>
+
+  <ion-tab-button [routerLink]="['/podesavanja']">
+    <ion-icon name="settings"></ion-icon>
+    Podešavanja
+  </ion-tab-button>
+
+</ion-tab-bar>
+

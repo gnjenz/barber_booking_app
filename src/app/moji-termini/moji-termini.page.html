@@ -33,6 +33,11 @@
         <ion-icon name="time-outline"></ion-icon>
         <span>{{ termin.vreme }}</span>
       </div>
+<br>
+       <p>
+    <strong>Trajanje:</strong>
+    {{ termin.trajanje }} min
+  </p>
 
       <div class="status">
         <ion-badge color="success">
@@ -40,7 +45,16 @@
         </ion-badge>
       </div>
 
+     
+
   <div class="dugmad">
+    <ion-button class="izmeni-button" 
+    color="tertiary" 
+    size="small" 
+    (click)="izmeniTermin(termin.id)" >
+     Izmeni termin 
+    </ion-button>
+
   <ion-button
     class="otkazi-button"
     color="danger"
@@ -76,7 +90,7 @@
   </ion-tab-button>
 
 
-  <ion-tab-button routerLink="/home">
+  <ion-tab-button routerLink="/zakazi-termin">
     <ion-icon name="calendar"></ion-icon>
     Zakaži termin
   </ion-tab-button>

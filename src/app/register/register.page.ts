@@ -2,8 +2,10 @@ import { Component } from '@angular/core';
 import { IonicModule, MenuController } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { AuthService } from './../services/auth.service';
+import { firstValueFrom } from 'rxjs';
+import { ApiService } from './../services/api.service';
 
 @Component({
   selector: 'app-register',
@@ -13,7 +15,8 @@ import { AuthService } from './../services/auth.service';
   imports: [
     IonicModule,
     FormsModule,
-    CommonModule
+    CommonModule, 
+    RouterModule
   ]
 })
 export class RegisterPage {
@@ -25,50 +28,66 @@ export class RegisterPage {
   regPassword: string = '';
   errorMessage: string = '';
 
-  constructor(
-    private menuController: MenuController,
-    private router: Router,
-    private authService: AuthService
-  ) {}
+ constructor(
+  private authService: AuthService,
+  private apiService: ApiService,
+  private router: Router
+) {}
 
-  ionViewWillEnter() {
-    this.menuController.enable(false);
-  }
+ 
 
   gotoLogin() {
     this.router.navigate(['/login']);
   }
 
-  async onRegister() {
-    try {
+onRegister() {
+  this.errorMessage = '';
 
-      await this.authService.register(
-        this.name,
-        this.lastname,
-        this.number,
-        this.regEmail,
-        this.regPassword,
-      );
-
-      console.log('Uspešna registracija!');
-
-      this.router.navigate(['/home-page']);
-
-    } catch (error: any) {
-
-      if (error.code === 'auth/email-already-in-use') {
-        this.errorMessage = 'Ovaj email je već zauzet!';
-      } 
-      else if (error.code === 'auth/invalid-email') {
-        this.errorMessage = 'Neispravan format email adrese!';
-      } 
-      else if (error.code === 'auth/weak-password') {
-        this.errorMessage = 'Lozinka mora imati najmanje 6 karaktera!';
-      } 
-      else {
-        this.errorMessage = 'Došlo je do greške!';
-      }
-
-    }
+  if (
+    !this.name?.trim() ||
+    !this.lastname?.trim() ||
+    !this.number?.trim() ||
+    !this.regEmail?.trim() ||
+    !this.regPassword?.trim()
+  ) {
+    this.errorMessage = 'Molimo popunite sva polja.';
+    return;
   }
+
+  this.authService.register(this.regEmail, this.regPassword).subscribe({
+    next: (odgovor) => {
+
+      const korisnikId = odgovor.localId;
+
+      const podaci = {
+        ime: this.name,
+        prezime: this.lastname,
+        telefon: this.number,
+        email: this.regEmail
+      };
+
+      this.apiService.put(`korisnici/${korisnikId}`, podaci).subscribe({
+        next: () => {
+          console.log('Korisnik uspešno sačuvan');
+
+          this.router.navigate(['/home-page']);
+        },
+
+        error: (error) => {
+          console.error('Greška pri čuvanju korisnika:', error);
+          this.errorMessage = 'Greška pri čuvanju podataka.';
+        }
+      });
+    },
+
+    error: (error) => {
+      console.error('Greška pri registraciji:', error);
+
+      this.errorMessage =
+        error?.error?.error?.message ||
+        'Greška pri registraciji.';
+    }
+  });
 }
+}
+

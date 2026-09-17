@@ -1,9 +1,9 @@
+
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AlertController, IonicModule } from '@ionic/angular';
 import { Termin } from '../services/termin';
-import { RouterModule } from '@angular/router';
-import { Firestore, deleteDoc, doc } from '@angular/fire/firestore';
+import { RouterModule, Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 
 @Component({
@@ -19,42 +19,64 @@ export class MojiTerminiPage {
 
   constructor(
     private terminService: Termin,
-    private firestore: Firestore,
     private authService: AuthService,
-    private alertcontroller: AlertController
+    private alertcontroller: AlertController,
+    private router: Router
   ) {}
 
   ionViewWillEnter() {
-    console.log("MojiTerminiPage: otvorena stranica");
+    console.log('MojiTerminiPage: otvorena stranica');
     this.ucitajTermine();
   }
 
   async ucitajTermine() {
-    console.log("Učitavam...");
+
+    console.log('Učitavam...');
 
     const korisnik = this.authService.getCurrentUser();
 
-    if (!korisnik) {
-      console.log("Nema prijavljenog korisnika");
+    if (!korisnik || !korisnik.uid) {
+      console.log('Nema prijavljenog korisnika');
       return;
     }
 
-    this.termini = await this.terminService.vratiTermine(korisnik.uid);
+    try {
 
-    console.log("Učitani termini:", this.termini);
+      this.termini =
+        await this.terminService.vratiTermineKorisnika(korisnik.uid);
 
-    const sada = new Date();
+      console.log('Učitani termini:', this.termini);
 
-    for (const termin of this.termini) {
-      const datumTermina = new Date(`${termin.datum}T${termin.vreme}`);
+      const sada = new Date();
 
-      if (datumTermina < sada) {
-        await this.obrisiTermin(termin.id);
+      for (const termin of this.termini) {
+
+        const datumTermina =
+          new Date(`${termin.datum}T${termin.vreme}`);
+
+        if (datumTermina < sada) {
+          await this.obrisiTermin(termin.id);
+        }
       }
-    }
 
-    this.termini = await this.terminService.vratiTermine(korisnik.uid);
+      this.termini =
+        await this.terminService.vratiTermineKorisnika(korisnik.uid);
+
+    } catch (error) {
+
+      console.error(
+        'Greška pri učitavanju termina:',
+        error
+      );
+
+    }
   }
+
+  izmeniTermin(id: string) {
+  this.router.navigate(['/zakazi-termin'], {
+    queryParams: { izmena: id }
+  });
+}
 
   async otkaziTermin(id: string) {
 
@@ -79,19 +101,26 @@ export class MojiTerminiPage {
     await alert.present();
   }
 
+
   async obrisiTermin(id: string) {
 
     try {
-      const terminRef = doc(this.firestore, 'termini', id);
 
-      await deleteDoc(terminRef);
+      await this.terminService.obrisiTermin(id).toPromise();
 
-      console.log("Termin uspešno obrisan:", id);
+      console.log('Termin uspešno obrisan:', id);
 
-      this.termini = this.termini.filter(termin => termin.id !== id);
+      this.termini =
+        this.termini.filter(termin => termin.id !== id);
 
     } catch (error) {
-      console.error("Greška pri brisanju termina:", error);
+
+      console.error(
+        'Greška pri brisanju termina:',
+        error
+      );
+
     }
   }
 }
+

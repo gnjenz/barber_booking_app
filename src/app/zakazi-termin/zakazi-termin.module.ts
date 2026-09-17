@@ -2,9 +2,9 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
-import { HomePage } from './home.page';
+import { ZakaziTerminPage } from './zakazi-termin.page';
 
-import { HomePageRoutingModule } from './home-routing.module';
+import { ZakaziTerminPageRoutingModule } from './zakazi-termin-routing.module';
 
 
 @NgModule({
@@ -12,9 +12,9 @@ import { HomePageRoutingModule } from './home-routing.module';
     CommonModule,
     FormsModule,
     IonicModule,
-    HomePageRoutingModule,
-    HomePage
+    ZakaziTerminPageRoutingModule,
+    ZakaziTerminPage
   ],
-  // declarations: [HomePage]
+
 })
-export class HomePageModule {}
+export class ZakaziTerminPageModule {}

@@ -1,0 +1,73 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      Admin panel
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card *ngIf="termini.length === 0">
+
+    <ion-card-content>
+      Trenutno nema zakazanih termina.
+    </ion-card-content>
+
+  </ion-card>
+<ion-button (click) = "logout()" class="odjava" >odjavi se</ion-button>
+
+  <ion-card
+    *ngFor="let termin of termini"
+    class="termin-card">
+
+    <ion-card-header>
+
+      <ion-card-title>
+        {{ termin.ime }} {{ termin.prezime }}
+      </ion-card-title>
+
+      <ion-card-subtitle>
+        {{ termin.datum }} u {{ termin.vreme }}
+      </ion-card-subtitle>
+
+    </ion-card-header>
+
+
+    <ion-card-content>
+
+      <p>
+        <strong>Telefon:</strong>
+        {{ termin.telefon }}
+      </p>
+
+      <p>
+        <strong>Usluga:</strong>
+        {{ termin.usluga }}
+      </p>
+
+      <p *ngIf="termin.status">
+        <strong>Status:</strong>
+        {{ termin.status }}
+      </p>
+
+
+      <ion-button
+        expand="block"
+        color="danger"
+        (click)="obrisiTermin(termin.id)">
+
+        <ion-icon
+          name="trash-outline"
+          slot="start">
+        </ion-icon>
+
+        Obriši termin
+
+      </ion-button>
+
+    </ion-card-content>
+
+  </ion-card>
+
+</ion-content>

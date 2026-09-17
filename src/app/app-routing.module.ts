@@ -1,10 +1,12 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { authGuard } from './services/auth.guard';
 
 const routes: Routes = [
   {
-    path: 'home',
-    loadChildren: () => import('./home/home.module').then( m => m.HomePageModule)
+    path: 'zakazi-termin',
+    loadChildren: () => import('./zakazi-termin/zakazi-termin.module').then( m => m.ZakaziTerminPageModule),
+    
   },
   {
     path: '',
@@ -13,7 +15,8 @@ const routes: Routes = [
   },
   {
     path: 'home-page',
-    loadChildren: () => import('./home-page/home-page.module').then( m => m.HomePagePageModule)
+    loadChildren: () => import('./home-page/home-page.module').then( m => m.HomePagePageModule),
+    canActivate: [authGuard]
   },
   {
     path: 'login',
@@ -26,12 +29,20 @@ const routes: Routes = [
   },
   {
     path: 'moji-termini',
-    loadChildren: () => import('./moji-termini/moji-termini.module').then( m => m.MojiTerminiPageModule)
+    loadChildren: () => import('./moji-termini/moji-termini.module').then( m => m.MojiTerminiPageModule),
+    canActivate: [authGuard]
   },
   {
     path: 'podesavanja',
-    loadChildren: () => import('./podesavanja/podesavanja.module').then( m => m.PodesavanjaPageModule)
+    loadChildren: () => import('./podesavanja/podesavanja.module').then( m => m.PodesavanjaPageModule),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'admin',
+    loadChildren: () => import('./admin/admin.module').then( m => m.AdminPageModule),
+    canActivate: [authGuard]
   }
+
 ];
 
 @NgModule({

@@ -2,8 +2,9 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../services/auth.service';
 import { AlertController } from '@ionic/angular';
+import { ApiService } from '../services/api.service';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-podesavanja',
@@ -20,24 +21,51 @@ export class PodesavanjaPage {
 
   ime: string = '';
   prezime: string = '';
+  telefon: string = '';
   email: string = '';
 
   constructor(
-    private authService: AuthService,
-    private router: Router,
-    private alertcontroller: AlertController
-  ) {}
+  private authService: AuthService,
+  private apiService: ApiService,
+  private router: Router,
+  private alertcontroller: AlertController
+) {}
 
-  async ionViewWillEnter() {
+  ionViewWillEnter() {
 
-    const korisnik = await this.authService.getUserData();
+    console.log('IonWillEnter...');
 
-    if (korisnik) {
-      this.ime = korisnik['ime'];
-      this.prezime = korisnik['prezime'];
-      this.email = korisnik['email'];
-    }
+  const korisnik = this.authService.getCurrentUser();
+
+    console.log('KORISNIK:', korisnik);
+    
+  if (!korisnik || !korisnik.uid) {
+    return;
   }
+
+  this.apiService
+    .get<any>(`korisnici/${korisnik.uid}`)
+    .subscribe({
+      next: (podaci) => {
+
+        console.log('PODACI KORISNIKA:', podaci);
+
+        if (podaci) {
+          this.ime = podaci.ime || '';
+          this.prezime = podaci.prezime || '';
+          this.telefon = podaci.telefon || '';
+          this.email = podaci.email || korisnik.email || '';
+        }
+      },
+
+      error: (error) => {
+        console.error(
+          'Greška pri učitavanju korisnika:',
+          error
+        );
+      }
+    });
+}
 
   async odjava() {
 
@@ -61,8 +89,10 @@ export class PodesavanjaPage {
     await alert.present();
   }
 
-  async odjaviMe() {
-    await this.authService.logout();
+  odjaviMe() {
+
+    this.authService.logout();
+
     this.router.navigate(['/login']);
   }
 }

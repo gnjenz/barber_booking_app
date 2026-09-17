@@ -15,6 +15,6 @@ import { PodesavanjaPage } from './podesavanja.page';
     IonicModule,
     PodesavanjaPageRoutingModule
   ],
-  declarations: [PodesavanjaPage]
+  //declarations: [PodesavanjaPage]
 })
 export class PodesavanjaPageModule {}

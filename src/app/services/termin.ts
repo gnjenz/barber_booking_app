@@ -1,79 +1,55 @@
 import { Injectable } from '@angular/core';
-
-
-import {
-  Firestore,
-  collection,
-  addDoc,
-  collectionData,
-  query,
-  where,
-  getDocs
-} from '@angular/fire/firestore';
-
+import { ApiService } from './api.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class Termin {
 
-  constructor(private firestore: Firestore) {}
+  constructor(private api: ApiService) {}
 
+  dodajTermin(termin: any) {
 
-  async dodajTermin(termin: any) {
-
-    console.log("SERVIS: ulazim u dodajTermin");
-
-    const terminiRef = collection(this.firestore, 'termini');
-
-    console.log("SERVIS: kolekcija napravljena");
-
-
-    try {
-
-      const rezultat = await addDoc(terminiRef, termin);
-
-      console.log("SERVIS: dokument dodat, ID:", rezultat.id);
-
-      return rezultat;
-
-    } catch(error) {
-
-      console.error("SERVIS: greska Firebase:", error);
-      throw error;
-
-    }
-
+    return this.api.post<any>('termini', termin);
   }
 
-  getTermini() {
+  vratiSveTermine() {
 
-  const terminiRef = collection(this.firestore, 'termini');
+    return this.api.get<any>('termini');
+  }
 
-  return collectionData(terminiRef, {
-    idField: 'id'
-  });
+  async vratiTermineKorisnika(korisnikId: string) {
 
-}  
+    const termini = await this.api
+      .get<any>('termini')
+      .toPromise();
 
-async vratiTermine(korisnikId: string) {
+    if (!termini) {
+      return [];
+    }
 
-  const terminiRef = collection(this.firestore, 'termini');
+    return Object.keys(termini)
+      .map(id => ({
+        id: id,
+        ...termini[id]
+      }))
+      .filter(termin => termin.korisnikId === korisnikId);
+  }
 
-  const q = query(
-    terminiRef,
-    where('korisnikId', '==', korisnikId)
-  );
 
-  const snapshot = await getDocs(q);
+  izmeniTermin(id: string, termin: any) {
 
-  return snapshot.docs.map(doc => ({
-    id: doc.id,
-    ...doc.data()
-  }));
+    return this.api.put<any>(
+      `termini/${id}`,
+      termin
+    );
+  }
 
   
+  obrisiTermin(id: string) {
 
-}
-
+    return this.api.delete<any>(
+      `termini/${id}`
+    );
+  }
 }
