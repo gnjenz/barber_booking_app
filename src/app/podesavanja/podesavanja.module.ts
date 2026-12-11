@@ -1,11 +1,9 @@
+
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
 import { IonicModule } from '@ionic/angular';
-
 import { PodesavanjaPageRoutingModule } from './podesavanja-routing.module';
-
 import { PodesavanjaPage } from './podesavanja.page';
 
 @NgModule({
@@ -13,8 +11,8 @@ import { PodesavanjaPage } from './podesavanja.page';
     CommonModule,
     FormsModule,
     IonicModule,
-    PodesavanjaPageRoutingModule
-  ],
-  //declarations: [PodesavanjaPage]
+    PodesavanjaPageRoutingModule,
+    PodesavanjaPage
+  ]
 })
 export class PodesavanjaPageModule {}
