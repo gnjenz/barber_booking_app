@@ -2,6 +2,8 @@
 
 A web application for managing barber shop appointments. Users can register, log in, browse available services and book appointments, while administrators can manage bookings.
 
+Live demo: https://barberbookingappgnjenz.vercel.app/
+
 ## Technologies
 
 | Area          | Technology                                      |
