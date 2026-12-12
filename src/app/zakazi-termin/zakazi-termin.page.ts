@@ -79,7 +79,7 @@ export class ZakaziTerminPage {
         this.izmenaId
       );
 
-      await this.ucitajTerminZaIzmenu(this.izmenaId);
+      await this.ucitajTerminZaIzmenu(Number(this.izmenaId));
     }
   });
 }
@@ -160,7 +160,7 @@ export class ZakaziTerminPage {
   }
 
 
-async ucitajTerminZaIzmenu(id: string) {
+async ucitajTerminZaIzmenu(id: number) {
 
   try {
 
