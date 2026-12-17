@@ -54,7 +54,7 @@ onRegister() {
     return;
   }
 
-  this.authService.register(this.regEmail, this.regPassword, this.name, this.number, this.lastname).subscribe({
+  this.authService.register(this.name, this.lastname, this.number, this.regEmail, this.regPassword).subscribe({
     next: (odgovor) => {
 
       const korisnikId = odgovor.localId;
